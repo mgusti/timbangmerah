@@ -1,0 +1,38 @@
+#tbAlokasi tbody tr td {
+    vertical-align: middle;
+    text-transform: capitalize
+}
+
+.pilih-rekap-tittle {
+    vertical-align: middle;
+}
+
+.btn-dataTable {
+    /* border: solid red !important; */
+    max-width: 40px;
+}
+
+/* Back to Top  */
+html {
+    scroll-behavior: smooth;
+}
+
+.main-sidebar, .left-side {
+    min-height: 0%;
+}
+
+#temp-user-image {
+    height: 35px;
+    width: 35px;
+}
+
+.profile-user-img {
+    height: 103px;
+}
+
+.find-kategori {
+    border-top-right-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
+}
+
+    
