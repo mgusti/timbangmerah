@@ -53,7 +53,27 @@
  *
  * NOTE: If you change these, also change the error_reporting() code below
  */
-	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
+	if (isset($_SERVER['CI_ENV']))
+	{
+		define('ENVIRONMENT', $_SERVER['CI_ENV']);
+	}
+	else
+	{
+		// Automatically detect environment based on hostname or CLI
+		if (isset($_SERVER['HTTP_HOST']) && ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1' || $_SERVER['HTTP_HOST'] === '[::1]'))
+		{
+			define('ENVIRONMENT', 'development');
+		}
+		elseif (PHP_SAPI === 'cli' || defined('STDIN'))
+		{
+			define('ENVIRONMENT', 'development');
+		}
+		else
+		{
+			define('ENVIRONMENT', 'production');
+		}
+	}
+
 
 /*
  *---------------------------------------------------------------

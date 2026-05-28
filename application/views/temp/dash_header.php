@@ -11,8 +11,10 @@
    <meta name="viewport" content="width=device-width, initial-scale=1">
    <title>AdminLTE 3 | Fixed Sidebar</title>
 
-   <!-- Google Font: Source Sans Pro -->
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+   <!-- Google Font: Plus Jakarta Sans -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
    <!-- Font Awesome -->
    <link rel="stylesheet" href="<?= base_url('assets/plugins/fontawesome-free/css/all.min.css') ?>">
    <!-- iCheck for checkboxes and radio inputs -->
@@ -101,14 +103,13 @@
       <!-- /.navbar -->
 
       <!-- Main Sidebar Container -->
-      <aside class="main-sidebar sidebar-dark-primary">
+      <aside class="main-sidebar sidebar-custom">
          <!-- Brand Logo -->
-         <div class="text-center">
-            <a href="<?= base_url('find') ?>" class="" style="height:80px">
-               <img src="<?= base_url('assets/temp/img/logo.png') ?>" alt="AdminLTE Logo" class="mt-3">
-               <!-- <span class="brand-text font-weight-light">Timbang</span><strong>MERAH</strong> -->
-            </a>
-         </div>
+         <a href="<?= base_url('find') ?>" class="brand-link-custom">
+            <div class="logo-wrapper">
+               <img src="<?= base_url('assets/temp/img/logo.png') ?>" alt="Timbang Merah Logo" class="brand-logo-img">
+            </div>
+         </a>
          <!-- Sidebar -->
          <div class="sidebar">
             <!-- Sidebar user (optional) -->

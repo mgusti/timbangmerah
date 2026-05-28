@@ -6,7 +6,7 @@
         <!-- /.login-logo -->
         <div class="card card-outline card-primary">
             <div class="card-header text-center">
-                <a href="../../index2.html" class="h1">Log<b>in</b></a>
+                <span class="h1"><b style="color:#6366f1;font-weight:800;">Login</b></span>
             </div>
             <div class="card-body">
                 <p class="login-box-msg">Masukan email dan password anda</p>

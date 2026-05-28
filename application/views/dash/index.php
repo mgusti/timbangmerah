@@ -45,9 +45,11 @@
          <!-- /.card-header -->
          <div class="card-body pt-2">
 
-            <button type="button" class="btn btn-primary btn-sm mb-2" onclick="btnAdd()">
-               <i class="fas fa-plus pr-2"></i><strong>Tambah</strong>
-            </button>
+            <div class="d-flex justify-content-end">
+               <button type="button" class="btn btn-primary btn-sm mb-2" onclick="btnAdd()">
+                  <i class="fas fa-plus pr-2"></i><strong>Tambah</strong>
+               </button>
+            </div>
             <!-- Modal -->
             <div class="modal fade" id="modalData" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
                <div class="modal-dialog" role="document">
@@ -113,7 +115,9 @@
          </div>
          <!-- /.card-header -->
          <div class="card-body pt-2">
-            <button type="button" class="btn btn-sm btn-primary" onclick="btnAddPenyusutan()"><i class="fas fa-plus pr-2"></i>Tambah</button>
+            <div class="d-flex justify-content-end mb-2">
+               <button type="button" class="btn btn-sm btn-primary" onclick="btnAddPenyusutan()"><i class="fas fa-plus pr-2"></i>Tambah</button>
+            </div>
             <!-- Modal      -->
             <div class="modal fade bd-example-modal-lg" id="modalPenyusutan" tabindex="-1" role="dialog">
                <div class="modal-dialog modal-lg">
@@ -202,9 +206,11 @@
          <div class="card-body pt-2">
             <div class="row">
                <div class="col-md-4">
-                  <button type="button" class="btn btn-primary btn-sm mb-2" onclick="btnAddSumber()" id="btnAddSumber">
-                     <i class="fas fa-plus pr-2"></i>Tambah
-                  </button>
+                  <div class="d-flex justify-content-end">
+                     <button type="button" class="btn btn-primary btn-sm mb-2" onclick="btnAddSumber()" id="btnAddSumber">
+                        <i class="fas fa-plus pr-2"></i>Tambah
+                     </button>
+                  </div>
                   <!-- Mini form -->
                   <form action="#" id="formAddSumber">
                      <div class="input-group">
@@ -254,9 +260,11 @@
          <div class="card-body pt-2">
             <div class="row">
                <div class="col-md-5">
-                  <button type="button" class="btn btn-primary btn-sm" id="btnAddGedung">
-                     <i class="fas fa-plus pr-2"></i>Tambah
-                  </button>
+                  <div class="d-flex justify-content-end mb-2">
+                     <button type="button" class="btn btn-primary btn-sm" id="btnAddGedung">
+                        <i class="fas fa-plus pr-2"></i>Tambah
+                     </button>
+                  </div>
                   <!-- Mini form -->
                   <form id="formGedung">
                      <div class="input-group">
@@ -284,9 +292,11 @@
                <!-- !Gedung -->
                <div class="col-1"></div>
                <div class="col-md-6">
-                  <button type="button" class="btn btn-primary btn-sm" onclick="btnAddRuangan()" id="btnAddRuangan">
-                     <i class="fas fa-plus pr-2"></i>Tambah
-                  </button>
+                  <div class="d-flex justify-content-end mb-2">
+                     <button type="button" class="btn btn-primary btn-sm" onclick="btnAddRuangan()" id="btnAddRuangan">
+                        <i class="fas fa-plus pr-2"></i>Tambah
+                     </button>
+                  </div>
                   <!-- Mini form -->
                   <form action="#" id="formAddRuangan">
                      <input type="hidden" name="id_ruangan" id="id_ruangan">
@@ -348,9 +358,11 @@
          <div class="card-body pt-2">
             <div class="row">
                <div class="col-md-8">
-                  <button type="button" class="btn btn-primary btn-sm mb-2" id="btnAddLabelBarang">
-                     <i class="fas fa-plus pr-2"></i>Tambah
-                  </button>
+                  <div class="d-flex justify-content-end">
+                     <button type="button" class="btn btn-primary btn-sm mb-2" id="btnAddLabelBarang">
+                        <i class="fas fa-plus pr-2"></i>Tambah
+                     </button>
+                  </div>
                   <!-- Mini form -->
                   <form action="#" id="formLabelBarang" class="mb-2 mt-2">
                      <input type="hidden" name="id_label_barang" id="id_label_barang">
@@ -416,9 +428,11 @@
          <div class="card-body pt-2">
             <div class="row">
                <div class="col-md-6">
-                  <button type="button" class="btn btn-primary btn-sm mb-2" onclick="btnAddNoInventaris()" id="btnAddNoInventaris">
-                     <i class="fas fa-plus pr-2"></i>Tambah
-                  </button>
+                  <div class="d-flex justify-content-end">
+                     <button type="button" class="btn btn-primary btn-sm mb-2" onclick="btnAddNoInventaris()" id="btnAddNoInventaris">
+                        <i class="fas fa-plus pr-2"></i>Tambah
+                     </button>
+                  </div>
                   <!-- Mini form -->
                   <form action="#" id="formAddNoInventaris">
                      <div class="input-group">

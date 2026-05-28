@@ -16,6 +16,12 @@
     <link rel="stylesheet" href="<?= base_url('assets/plugins/overlayScrollbars/css/OverlayScrollbars.min.css')?>">
     <!-- Theme style -->
     <link rel="stylesheet" href="<?= base_url('assets/temp/css/adminlte.min.css') ?>">
+    <!-- Google Font: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="<?= base_url('src/css/style.css') ?>">
 
 
     <!-- jQuery -->

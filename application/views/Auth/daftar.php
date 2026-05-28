@@ -4,7 +4,7 @@
     <div class="register-box">
         <div class="card card-outline card-primary">
             <div class="card-header text-center">
-                <a href="../../index2.html" class="h2"><b>Daftar Akun</b> Baru</a>
+                <span class="h2"><b style="color:#6366f1;font-weight:800;">Daftar Akun Baru</b></span>
             </div>
             <div class="card-body">
                 <p class="login-box-msg">Isi dengan data anda</p>
