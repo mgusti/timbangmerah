@@ -82,3 +82,45 @@ Masing-masing konfigurasi disimpan secara terpisah sesuai dengan nama environmen
 * **Production**
   * Base URL: [config.php](file:///c:/wamp64/www/timbangmerah/application/config/production/config.php)
   * Database: [database.php](file:///c:/wamp64/www/timbangmerah/application/config/production/database.php)
+
+---
+
+## Tech Stack Frontend
+
+### 🅱️ Bootstrap
+
+Aplikasi ini menggunakan **Bootstrap 4** (via AdminLTE 3).
+
+```html
+<!-- Bootstrap 4 -->
+<script src="assets/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+```
+
+Plugin DataTables yang dipakai juga varian Bootstrap 4:
+- `dataTables.bootstrap4.min.js`
+- `responsive.bootstrap4.min.js`
+- `buttons.bootstrap4.min.js`
+
+### 🎨 CSS
+
+Terdapat **3 lapisan CSS** yang digunakan:
+
+| Layer | Keterangan |
+| :--- | :--- |
+| **AdminLTE 3** | Template admin berbasis Bootstrap 4. Menggunakan class seperti `login-page`, `card-outline`, `main-sidebar`, `content-wrapper`, dll. |
+| **[src/css/style.css](file:///c:/wamp64/www/timbangmerah/src/css/style.css)** | Custom CSS buatan sendiri — override premium di atas AdminLTE |
+| **Font: Plus Jakarta Sans** | Google Font modern via `font-family: 'Plus Jakarta Sans'` |
+
+### Highlights `src/css/style.css`
+
+- **CSS Custom Properties / Variables**
+  ```css
+  :root {
+      --primary-color: #6366f1;  /* Indigo/Violet */
+      --sidebar-bg: #0f172a;     /* Dark sidebar */
+  }
+  ```
+- **Glassmorphism navbar** — `backdrop-filter: blur(12px)`
+- **Dark Mode support** — class `.dark-mode` dari AdminLTE 3
+- **Select2, DataTables, Toastr** styling override
+- Plugin tambahan: **Select2**, **DataTables**, **Toastr**, **iCheck**
