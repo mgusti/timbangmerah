@@ -58,10 +58,6 @@
                 </form>
 
                 <!-- /.social-auth-links -->
-
-                <p class="mb-1">
-                    <a href="forgot-password.html">Lupa password</a>
-                </p>
                 <p class="mb-0">
                     <a href=<?= base_url('auth/daftar') ?> class="text-center">Daftar akun baru</a>
                 </p>
