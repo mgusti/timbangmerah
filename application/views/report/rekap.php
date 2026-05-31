@@ -12,18 +12,18 @@
          </div>
          <!-- /.card-header -->
          <div class="card-body">
-            <div class="col-md-5 mx-auto">
-               <form id="fRekap" class="form-group row">
-                  <input type="hidden" name="opt_rekap">
-                  <button type="button" class="btn btn-outline-secondary mr-2" id="btn-rekap-opt">Rekap nol tahun</button>
-                  <label class="col-form-label rekap-label">Sampai dengan tahun</label>
-                  <div class="col">
-                     <select class="form-control form-control-sm" name="rekap_th_perolehan" id="rekap-thn-perolehan" style="width: 100%;">
-                        <option></option>
-                     </select>
-                  </div>
-               </form>
-            </div>
+             <div class="col-lg-8 col-md-10 mx-auto mb-4">
+                <form id="fRekap" class="d-flex align-items-center justify-content-center flex-wrap">
+                   <input type="hidden" name="opt_rekap">
+                   <button type="button" class="btn btn-outline-secondary m-2" id="btn-rekap-opt">Rekap nol tahun</button>
+                   <label class="rekap-label mb-0 mx-3 my-2 font-weight-bold" style="font-size: 0.85rem; color: #475569;">Sampai dengan tahun</label>
+                   <div class="m-2" style="width: 160px;">
+                      <select class="form-control" name="rekap_th_perolehan" id="rekap-thn-perolehan" style="width: 100%;">
+                         <option></option>
+                      </select>
+                   </div>
+                </form>
+             </div>
             <table id="tRekap" class="table table-sm table-bordered table-hover responsive nowrap" style="width: 100%;">
                <thead>
                   <tr>

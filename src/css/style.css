@@ -30,12 +30,6 @@ html {
 .profile-user-img {
     height: 103px;
 }
-
-.find-kategori {
-    border-top-right-radius: 0px !important;
-    border-bottom-right-radius: 0px !important;
-}
-
 /* ==========================================================================
    MODERN PREMIUM DESIGN OVERRIDES FOR ADMINLTE 3
    ========================================================================== */
@@ -973,7 +967,7 @@ select.form-control option,
     align-items: center !important;
     justify-content: center !important;
     padding: 0.9rem 0.75rem !important;
-    height: 64px !important;
+    height: 95px !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
     transition: all 0.3s ease-in-out !important;
     width: 100% !important;
@@ -993,8 +987,8 @@ select.form-control option,
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    height: 44px !important;
-    width: 100% !important;
+    height: 73px !important;
+    width: 128px !important;
     overflow: hidden !important;
     flex-shrink: 0 !important;
 }
@@ -1009,46 +1003,45 @@ select.form-control option,
 }
 
 /* ==========================================================================
-   COLLAPSED SIDEBAR — wrapper.sidebar-collapse (correct AdminLTE selector)
+   COLLAPSED SIDEBAR — .sidebar-collapse (correct AdminLTE selector on body)
    ========================================================================== */
 
 /* Collapsed: NOT hovering — shrink to circle icon */
-.wrapper.sidebar-collapse .main-sidebar:not(:hover) .brand-link-custom {
+.sidebar-collapse .main-sidebar:not(:hover) .brand-link-custom {
     padding: 0.6rem 0.5rem !important;
     height: 56px !important;
     justify-content: center !important;
 }
 
-.wrapper.sidebar-collapse .main-sidebar:not(:hover) .brand-link-custom .logo-wrapper {
+.sidebar-collapse .main-sidebar:not(:hover) .brand-link-custom .logo-wrapper {
     width: 38px !important;
     height: 38px !important;
     min-width: 38px !important;
-    padding: 0.35rem !important;
-    border-radius: 50% !important;
-    background: var(--primary-light) !important;
-    border: 1px solid rgba(99, 102, 241, 0.2) !important;
-    box-shadow: none !important;
+    padding: 0px !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15) !important;
     overflow: hidden !important;
 }
 
-.wrapper.sidebar-collapse .main-sidebar:not(:hover) .brand-link-custom .brand-logo-img {
-    height: 26px !important;
-    width: 26px !important;
-    object-fit: cover !important;
-    object-position: left center !important;
+.sidebar-collapse .main-sidebar:not(:hover) .brand-link-custom .brand-logo-img {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: contain !important;
     /* Keep original colors on light sidebar — use primary tint filter */
     filter: none !important;
 }
 
 /* Collapsed: hovering — restore to full expanded appearance */
-.wrapper.sidebar-collapse .main-sidebar:hover .brand-link-custom {
+.sidebar-collapse .main-sidebar:hover .brand-link-custom {
     padding: 0.9rem 0.75rem !important;
-    height: 64px !important;
+    height: 95px !important;
 }
 
-.wrapper.sidebar-collapse .main-sidebar:hover .brand-link-custom .logo-wrapper {
-    width: 100% !important;
-    height: 44px !important;
+.sidebar-collapse .main-sidebar:hover .brand-link-custom .logo-wrapper {
+    width: 128px !important;
+    height: 73px !important;
     border-radius: 8px !important;
     background: #ffffff !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
@@ -1056,9 +1049,83 @@ select.form-control option,
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
-.wrapper.sidebar-collapse .main-sidebar:hover .brand-link-custom .brand-logo-img {
+.sidebar-collapse .main-sidebar:hover .brand-link-custom .brand-logo-img {
     height: 100% !important;
     width: 100% !important;
     filter: none !important;
     object-fit: contain !important;
+}
+
+/* --- Footer Copyright Color Override (Light & Dark Mode) --- */
+/* Light Mode (Pitch Black) */
+.main-footer,
+.main-footer strong,
+.main-footer b,
+.main-footer a,
+.main-footer a strong {
+    color: #000000 !important;
+}
+
+/* Dark Mode (Bright White) */
+.dark-mode .main-footer,
+.dark-mode .main-footer strong,
+.dark-mode .main-footer b,
+.dark-mode .main-footer a,
+.dark-mode .main-footer a strong {
+    color: #ffffff !important;
+}
+
+/* --- Sidebar Search Input & Results (Force White/Dark Theme due to Dark Sidebar) --- */
+/* Search Input Text Color when typing */
+.form-control-sidebar,
+.form-control-sidebar:focus {
+    color: #ffffff !important;
+}
+
+/* Sidebar Search Results container */
+.sidebar-search-results {
+    background-color: #1e293b !important; /* Dark background matching the input */
+    border: 1px solid #334155 !important;
+    border-radius: var(--border-radius-md) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3) !important;
+    margin-top: 5px !important;
+}
+
+/* Individual search result item */
+.sidebar-search-results .list-group-item {
+    background-color: #1e293b !important;
+    color: #ffffff !important; /* Force white text */
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar-search-results .list-group-item:last-child {
+    border-bottom: none !important;
+}
+
+/* Hover state for search results */
+.sidebar-search-results .list-group-item:hover,
+.sidebar-search-results .list-group-item:focus {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+/* Specific text elements inside AdminLTE search results (title, path, highlight, etc.) */
+.sidebar-search-results .list-group-item *,
+.sidebar-search-results .list-group-item strong,
+.sidebar-search-results .list-group-item span,
+.sidebar-search-results .list-group-item div {
+    color: #ffffff !important;
+}
+
+/* Highlighting matching text in AdminLTE search results */
+.sidebar-search-results .search-title strong,
+.sidebar-search-results .list-group-item .search-path {
+    color: #cbd5e1 !important; /* slightly lighter for path details */
+}
+
+/* Hovered inner elements */
+.sidebar-search-results .list-group-item:hover * {
+    color: #ffffff !important;
 }
