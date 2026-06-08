@@ -94,7 +94,7 @@
                      <a class="dropdown-item" href="<?= base_url('profil#pengaturan') ?>"><i class="fas fa-cog mr-1"></i>Edit profil</a>
                      <a class="dropdown-item" href="<?= base_url('auth/logout') ?>"><i class="fas fa-sign-out-alt mr-2"></i>Keluar</a>
                      <div class="dropdown-divider"></div>
-                     <a class="dropdown-item" href="#">Tentang kami</a>
+                     <a class="dropdown-item" href="<?= base_url('about') ?>">Tentang kami</a>
                   </div>
                </div>
             </li>
