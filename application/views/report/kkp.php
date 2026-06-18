@@ -13,135 +13,103 @@
          <!-- /.card-header -->
          <div class="card-body">
 
-            <!-- Mini form -->
-            <form id="formKKP" class="text-xs m-2 ">
+            <form id="formKKP" class="text-sm px-3 py-2 border rounded bg-light">
                <input type="hidden" name="id" id="id">
-               <!-- Row 1 -->
+               <input type="hidden" name="jumlah_distinct">
+               <input type="hidden" name="get_date_created_for_update">
                <div class="form-row">
-                  <div class="form-group col-md-4">
-                     <div class="font-italic"><b>Nama/Jenis Barang</b></div>
+                  <div class="form-group col-md-5 mb-2">
+                     <label class="small font-weight-bold mb-1">Nama/Jenis Barang</label>
                      <input type="text" name="nama_barang" class="form-control form-control-sm" id="nama_barang" autocapitalize="on" autocomplete="off">
                   </div>
-                  <div class="form-group col-md-3">
-                     <div class="font-italic"><b>Kode Barang/KDPER</b></div>
-                     <select class="form-control form-control-sm" name="kdper" id="kdper" style="width: 100%;">
-                        <option></option>
-                     </select>
+                  <div class="form-group col-md-4 mb-2">
+                     <label class="small font-weight-bold mb-1">Kode Barang/KDPER</label>
+                     <select class="form-control form-control-sm" name="kdper" id="kdper" style="width: 100%;"><option></option></select>
                   </div>
-                  <div class="form-group col-md-3">
-                     <div class="font-italic"><b>Kode Masa Manfaat</b></div>
-                     <select class="form-control form-control-sm" name="kd_penyusutan" id="kd_penyusutan" style="width: 100%;">
-                        <option></option>
-                     </select>
-                  </div>
-                  <div class="form-group col-md-2 text-nowrap">
-                     <div class="font-italic"><b>Masa Manfaat (Tahun)</b></div>
-                     <input type="text" name="masa_manfaat" class="form-control form-control-sm" id="masa_manfaat" readonly>
+                  <div class="form-group col-md-3 mb-2">
+                     <label class="small font-weight-bold mb-1">Kode Masa Manfaat</label>
+                     <select class="form-control form-control-sm" name="kd_penyusutan" id="kd_penyusutan" style="width: 100%;"><option></option></select>
                   </div>
                </div>
-               <!-- End row 1 -->
-               <!-- Row 2 -->
                <div class="form-row">
-                  <div class="form-group col-md-3">
-                     <div class="font-italic"><b>Tahun Perolehan</b></div>
-                     <select class="form-control form-control-sm" name="th_perolehan" id="th_perolehan" style="width: 100%;">
-                        <option></option>
-                     </select>
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Masa Manfaat</label>
+                     <input type="text" name="masa_manfaat" class="form-control form-control-sm" id="masa_manfaat" readonly>
                   </div>
-                  <div class="form-group col-md-3">
-                     <div class="font-italic"><b>Label Inventaris</b></div>
-                     <select class="form-control form-control-sm" name="label_inventaris" id="label_inventaris" style="width: 100%;">
-                        <option></option>
-                     </select>
+                  <div class="form-group col-md-3 mb-2">
+                     <label class="small font-weight-bold mb-1">Tahun Perolehan</label>
+                     <select class="form-control form-control-sm" name="th_perolehan" id="th_perolehan" style="width: 100%;"><option></option></select>
                   </div>
-                  <div class="form-group col-md-2 text-nowrap">
-                     <div class="font-italic"><b>Asal-Usul/Sumber Dana</b></div>
-                     <select class="form-control form-control-sm" name="sumber" id="sumber" style="width: 100%;">
-                        <option></option>
-                     </select>
+                  <div class="form-group col-md-3 mb-2">
+                     <label class="small font-weight-bold mb-1">Label Inventaris</label>
+                     <select class="form-control form-control-sm" name="label_inventaris" id="label_inventaris" style="width: 100%;"><option></option></select>
                   </div>
-                  <div class="form-group col-md-2">
-                     <div class="font-italic"><b>Harga Satuan</b></div>
-                     <input type="text" name="harga_satuan" class="form-control form-control-sm" id="harga_satuan" autocomplete="off">
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Sumber Dana</label>
+                     <select class="form-control form-control-sm" name="sumber" id="sumber" style="width: 100%;"><option></option></select>
                   </div>
-                  <div class="form-group col-md-2">
-                     <div class="font-italic"><b>Jumlah</b></div>
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Jumlah</label>
                      <input type="text" name="jumlah" class="form-control form-control-sm" id="jumlah" autocomplete="off">
                   </div>
                </div>
-               <!-- End row 2 -->
-               <div id="optional_form"> <!-- DISPALAY OPTIONAL FORM --> 
-                  <!-- Row 3 -->
-                  <div class="form-row">
-                     <div class="form-group col-md-2">
-                        <div class="font-italic"><b>Merk</b></div>
-                        <input type="text" name="merk" class="form-control form-control-sm" id="merk">
-                     </div>
-                     <div class="form-group col-md-2">
-                        <div class="font-italic"><b>Type</b></div>
-                        <input type="text" name="tipe" class="form-control form-control-sm" id="tipe">
-                     </div>
-                     <div class="form-group col-md-2">
-                        <div class="font-italic"><b>Pabrik</b></div>
-                        <input type="text" name="pabrik" class="form-control form-control-sm" id="pabrik">
-                     </div>
-                     <div class="form-group col-md-2">
-                        <div class="font-italic"><b>Bahan</b></div>
-                        <input type="text" name="bahan" class="form-control form-control-sm" id="bahan">
-                     </div>
-                     <div class="form-group col-md-2">
-                        <div class="font-italic"><b>Rangka</b></div>
-                        <input type="text" name="rangka" class="form-control form-control-sm" id="rangka">
-                     </div>
-                     <div class="form-group col-md-2">
-                        <div class="font-italic"><b>Mesin</b></div>
-                        <input type="text" name="mesin" class="form-control form-control-sm" id="mesin">
-                     </div>
+               <div class="form-row mb-2">
+                  <div class="form-group col-md-4 mb-0">
+                     <label class="small font-weight-bold mb-1">Harga Satuan</label>
+                     <input type="text" name="harga_satuan" class="form-control form-control-sm" id="harga_satuan" autocomplete="off">
                   </div>
-                  <!-- End row 3-->
-                  <!-- Row 4 -->
-                  <div class="form-row">
-                     <div class="form-group col-md-2 text-nowrap">
-                        <div class="font-italic"><b>Nomor Polisi</b></div>
-                        <input type="text" name="nopol" class="form-control form-control-sm" id="nopol">
-                     </div>
-                     <div class="form-group col-md-2">
-                        <div class="font-italic"><b>BPKB</b></div>
-                        <input type="text" name="bpkb" class="form-control form-control-sm" id="bpkb">
-                     </div>
-                     <div class="form-group col-md-2 text-nowrap">
-                        <div class="font-italic"><b>Ukuran/CC</b></div>
-                        <input type="text" name="ukuran_cc" class="form-control form-control-sm" id="ukuran_cc">
-                     </div>
-                     <div class="form-group col-md-2">
-                        <input type="hidden" name="jumlah_distinct">
-                        <input type="hidden" name="get_date_created_for_update">
-                        <div class="control-jumlah">
-
-                        </div>
-                     </div>
-                  </div>
-                  <!-- End row 4 -->
                </div>
-               <!-- Row 5 -->
+               <hr class="my-2">
                <div class="form-row">
-                  <div class="form-group col-md-4">
-                     <a href="#" class="text-link" id="lebihBanyak"><span>Lebih banyak...</span></a>
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Merk</label>
+                     <input type="text" name="merk" class="form-control form-control-sm" id="merk">
                   </div>
-                  <div class="form-group col-md-2">
-
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Type</label>
+                     <input type="text" name="tipe" class="form-control form-control-sm" id="tipe">
                   </div>
-                  <div class="form-group col-md-6 text-right align-self-end">
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Pabrik</label>
+                     <input type="text" name="pabrik" class="form-control form-control-sm" id="pabrik">
+                  </div>
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Bahan</label>
+                     <input type="text" name="bahan" class="form-control form-control-sm" id="bahan">
+                  </div>
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Rangka</label>
+                     <input type="text" name="rangka" class="form-control form-control-sm" id="rangka">
+                  </div>
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Mesin</label>
+                     <input type="text" name="mesin" class="form-control form-control-sm" id="mesin">
+                  </div>
+               </div>
+               <div class="form-row">
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Nomor Polisi</label>
+                     <input type="text" name="nopol" class="form-control form-control-sm" id="nopol">
+                  </div>
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">BPKB</label>
+                     <input type="text" name="bpkb" class="form-control form-control-sm" id="bpkb">
+                  </div>
+                  <div class="form-group col-md-2 mb-2">
+                     <label class="small font-weight-bold mb-1">Ukuran/CC</label>
+                     <input type="text" name="ukuran_cc" class="form-control form-control-sm" id="ukuran_cc">
+                  </div>
+                  <div class="form-group col-md-6 mb-0 d-flex align-items-end justify-content-end">
+                     <div class="control-jumlah"></div>
+                  </div>
+               </div>
+               <div class="form-row mt-2">
+                  <div class="col-12 text-right">
+                     <button type="button" class="btn btn-sm btn-outline-secondary mr-1" onclick="btnReset()">Reset</button>
+                     <button type="submit" class="btn btn-sm btn-primary mr-1">Simpan</button>
                      <button type="button" class="btn btn-sm btn-secondary" onclick="btnCancel()">Tutup & Reset</button>
-                     <button type="button" class="btn btn-sm btn-light border mr-2" onclick="btnReset()">Reset</button>
-                     <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
                   </div>
                </div>
-               <!-- End row 5 -->
-               <!-- button -->
-               <div class="text-right">
-               </div>
-               <!-- /!button -->
             </form>
             <div>
                <table id="tbKKP" class="table table-sm table-hover display responsive nowrap" style="width: 100%;">

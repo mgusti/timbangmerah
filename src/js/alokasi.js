@@ -49,33 +49,37 @@ var tbAlokasi = $("#tbAlokasi").DataTable({
         [
             {
                 extend:    'excelHtml5',
-                text:      '<i class="fas fa-file-excel fa-lg"></i>',
-                titleAttr: 'Excel',
+                text:      '<i class="fas fa-file-excel"></i> Excel',
+                titleAttr: 'Export Excel',
                 title: 'Data Alokasi Barang',
-                className: "btn-dataTable"
+                className: "btn btn-sm btn-outline-success"
             },
             {
-                text: '<i class="fas fa-sync-alt fa-lg"></i>',
+                text: '<i class="fas fa-sync-alt"></i>',
                 titleAttr: 'Refresh',
                 action: function ( e, dt, node, config ) {
                     $('#tbAlokasi').DataTable().ajax.reload()
                 },
-                className: "btn-dataTable",
+                className: "btn btn-sm btn-outline-secondary",
             },
             {
                 extend: 'colvis',
-                text: 'Visibilitas Kolom',
-                postfixButtons: ['colvisRestore']
+                text: '<i class="fas fa-columns"></i> Kolom',
+                postfixButtons: ['colvisRestore'],
+                className: "btn btn-sm btn-outline-info"
             },
             {
                 extend: 'pageLength',
+                className: "btn btn-sm btn-outline-secondary"
             }
         ],
-        dom: "<'row'<'col-md-7'B><'col-md-5'f>>" +
-            "<'row'<'col-md-12'tr>>" +
-            "<'row'<'col-md-6 mt-0'i><'col-md-6'p>>",
+        dom:
+            "<'row'<'col-12 d-flex align-items-center gap-2 py-1'B>>" +
+            "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6 text-right'f>>" +
+            "<'row'<'col-sm-12'tr>>" +
+            "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7 text-right'p>>",
+   pagingType: 'simple',
 });
-tbAlokasi.buttons().container().appendTo('#tbKKP_wrapper .col-md-6:eq(0)');
 tbAlokasi.on('draw.dt', function () {
     var info = tbAlokasi.page.info();
     tbAlokasi.column(0, { search: 'applied', order: 'applied', page: 'applied' }).nodes().each(function (cell, i) {
@@ -105,7 +109,18 @@ $('#ruangan').select2({
     placeholder: 'Pilih',
     theme: 'bootstrap4',
     dropdownAutoWidth : true,
-    language: "id"
+    language: "id",
+    minimumInputLength: 0
+})
+
+$('#ruangan').on('select2:open', function () {
+    var searchField = $(this).data('select2').dropdown.$search;
+    if (searchField.length) {
+        var searchVal = searchField.val();
+        if (!searchVal) {
+            searchField.trigger('input');
+        }
+    }
 })
 
 //Open select2 when focus
@@ -136,6 +151,11 @@ function actAlokasi(id, type) {
                     })
                     $('[name="label_index"]').val(response.data.index_label);
                     $('[name="kondisi"]').val(response.data.kondisi);
+                    if (response.data.photo) {
+                        $('#previewPhoto').attr('src', base_url + 'src/img/aset/' + response.data.photo).show();
+                    } else {
+                        $('#previewPhoto').hide();
+                    }
                 }
                 else {
                     toastr.warning(response.info)
@@ -171,8 +191,22 @@ function actAlokasi(id, type) {
 function resetModalEditAlokasi() { // Reset form
     $("#ruangan").empty().trigger('change')
     $('#formEditAlokasi')[0].reset()
+    $('#previewPhoto').hide()
+    $('.custom-file-label').text('Pilih foto...')
     $('#modal_update_ruangan').appendTo("body").modal('hide')
 }
+
+$('#inputPhoto').on('change', function () {
+    var fileName = $(this).val().split('\\').pop();
+    $(this).next('.custom-file-label').html(fileName);
+    var reader = new FileReader();
+    reader.onload = function (e) {
+        $('#previewPhoto').attr('src', e.target.result).show();
+    }
+    if (this.files && this.files[0]) {
+        reader.readAsDataURL(this.files[0]);
+    }
+});
 
 // $('#modal_update_ruangan').on('shown.bs.modal', function () {   //Auto focus modal
 //     $('#ruangan').trigger('focus')
@@ -180,11 +214,14 @@ function resetModalEditAlokasi() { // Reset form
 
 $('#formEditAlokasi').on('submit', function (e) {
     e.preventDefault()
+    var formData = new FormData(this);
     $.ajax({
         type: "POST",
         url: base_url + "report/editAlokasi",
-        data: $('#formEditAlokasi').serialize(),
+        data: formData,
         dataType: "JSON",
+        processData: false,
+        contentType: false,
         success: function (response) {
             if (response.status == 'success') {
                 toastr.success(response.info)

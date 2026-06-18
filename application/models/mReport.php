@@ -68,7 +68,7 @@ class mReport extends CI_Model
    private function _getKKP()
    {
       $this->db->select(
-         'kkp.kkp_nama_barang, kkp.merk, kkp.tipe, kkp.ukuran_cc, kkp.bahan, kkp.pabrik, kkp.rangka, kkp.mesin, kkp.nopol, kkp.bpkb, kkp.harga_satuan, kkp.penyusutan_per_tahun, kkp.date_created, 
+         'kkp.id, kkp.kkp_nama_barang, kkp.merk, kkp.tipe, kkp.ukuran_cc, kkp.bahan, kkp.pabrik, kkp.rangka, kkp.mesin, kkp.nopol, kkp.bpkb, kkp.harga_satuan, kkp.penyusutan_per_tahun, kkp.date_created, 
          kda.kd_aset, 
          pny.kode_penyusutan, pny.masa_manfaat,
          thp.thn_perolehan,
@@ -287,11 +287,13 @@ class mReport extends CI_Model
 
    public function m_remoteRuangan($search)
    {
-      // $array = ['page1' => $search, 'page2' => $search];
       $this->db->from('ruangan');
-      $this->db->like('ruangan', $search);
-      $this->db->or_like('karu', $search);
-      $this->db->limit(20);
+      if ($search) {
+         $this->db->like('ruangan', $search);
+         $this->db->or_like('karu', $search);
+      }
+      $this->db->order_by('ruangan', 'ASC');
+      $this->db->limit(100);
 
       return $this->db->get()->result_array();
    }
@@ -320,7 +322,7 @@ class mReport extends CI_Model
    // OLAH DATA REKAPITULASI
    private function _getRekap()
    {
-      $rekap_order = ['kkp.id', 'kda.kd_aset', 'kda.uraian'];
+      $rekap_order = ['kda.kd_aset', 'kda.kd_aset', 'kda.uraian'];
       $this->db->select('kkp.id_master_kode_aset, kda.kd_aset, kda.uraian');
       $this->db->distinct();
       $this->db->from('kkp as kkp');
@@ -328,11 +330,11 @@ class mReport extends CI_Model
       if (isset($_POST['search']['value'])) {
          $this->db->like('kda.kd_aset', $_POST['search']['value']);
          $this->db->or_like('kda.uraian', $_POST['search']['value']);
-         if (isset($_POST['order'])) {
-            $this->db->order_by($rekap_order[$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
-         } else {
-            $this->db->order_by('kkp.id', 'DESC');
-         }
+      }
+      if (isset($_POST['order'])) {
+         $this->db->order_by($rekap_order[$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
+      } else {
+         $this->db->order_by('kda.kd_aset', 'ASC');
       }
    }
    public function m_getAllRekap()
@@ -375,7 +377,7 @@ class mReport extends CI_Model
    // REPORT PENYUSUTAN ASET
    // REPORT PENYUSUTAN ASET
    // REPORT PENYUSUTAN ASET
-   var $oPenyusutan = array('kkp.id', 'kkp.kkp_nama_barang', 'kda.kd_aset', 'pny.kode_penyusutan', 'pny.uraian', 'pny.masa_manfaat', 'thp.thn_perolehan', 'smb.sumber', 'kkp.harga_satuan', 'kkp.penyusutan_per_tahun', 'kkp.date_created');
+   var $oPenyusutan = array('kkp.date_created', 'kkp.kkp_nama_barang', 'kda.kd_aset', 'pny.kode_penyusutan', 'kda.uraian', 'pny.masa_manfaat', 'thp.thn_perolehan', 'smb.sumber', 'kkp.harga_satuan', 'kkp.penyusutan_per_tahun', 'kkp.date_created');
    // private function _getPenyusutanAset()
    // {
    //    $this->db->select(
@@ -440,11 +442,11 @@ class mReport extends CI_Model
          $this->db->or_like('harga_satuan', $_POST['search']['value']);
          $this->db->or_like('penyusutan_per_tahun', $_POST['search']['value']);
          $this->db->group_end();
-         if (isset($_POST['order'])) {
-            $this->db->order_by($this->oPenyusutan[$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
-         } else {
-            $this->db->order_by('kkp.id', 'DESC');
-         }
+      }
+      if (isset($_POST['order'])) {
+         $this->db->order_by($this->oPenyusutan[$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
+      } else {
+         $this->db->order_by('kkp.date_created', 'DESC');
       }
       if ($_POST['length'] != 1) {
          $this->db->limit($_POST['length'], $_POST['start']);
@@ -464,7 +466,7 @@ class mReport extends CI_Model
    public function count_filtered_data_penyusutan_aset($thnSelected)
    {
       $queryThnMin = $this->db->select_min('thn_perolehan')->get('thn_perolehan')->row_array();
-      $thnMin = (int) $queryThnMin['thn_perolehan']; //TAHUN TERKECIL
+      $thnMin = (int) $queryThnMin['thn_perolehan'];
       $thnTarget = [];
       for ($i = $thnMin; $i <= (int) $thnSelected; $i++) {
          array_push($thnTarget, $i);
@@ -495,11 +497,11 @@ class mReport extends CI_Model
          $this->db->or_like('harga_satuan', $_POST['search']['value']);
          $this->db->or_like('penyusutan_per_tahun', $_POST['search']['value']);
          $this->db->group_end();
-         if (isset($_POST['order'])) {
-            $this->db->order_by($this->oPenyusutan[$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
-         } else {
-            $this->db->order_by('kkp.id', 'DESC');
-         }
+      }
+      if (isset($_POST['order'])) {
+         $this->db->order_by($this->oPenyusutan[$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
+      } else {
+         $this->db->order_by('kkp.date_created', 'DESC');
       }
       return $this->db->count_all_results();
    }

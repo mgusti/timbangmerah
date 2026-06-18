@@ -33,13 +33,14 @@ class Report extends CI_Controller
    {
       $search = $this->input->POST('search');
       $results = $this->mReport->m_remoteKdPer($search);
+      $data = [];
       foreach ($results as $row) {
          $data[] = [
             'id' => $row['id'],
             'text' => '(' . $row['kd_aset'] . ') ' . $row['uraian']
          ];
-         $this->output->set_content_type('application/json')->set_output(json_encode($data));
       }
+      $this->output->set_content_type('application/json')->set_output(json_encode($data));
    }
 
    // Penyusutan / masa manfaat
@@ -47,14 +48,15 @@ class Report extends CI_Controller
    {
       $search = $this->input->POST('search');
       $results = $this->mReport->m_remoteKdPenyusutan($search);
+      $data = [];
       foreach ($results as $row) {
          $data[] = [
             'id' => $row['id'],
             'text' => '(' . $row['kode_penyusutan'] . ') ' . $row['uraian'],
             'elemen' => $row['masa_manfaat']
          ];
-         $this->output->set_content_type('application/json')->set_output(json_encode($data));
       }
+      $this->output->set_content_type('application/json')->set_output(json_encode($data));
    }
 
    // Label inventaris
@@ -62,13 +64,14 @@ class Report extends CI_Controller
    {
       $search = $this->input->POST('search');
       $results = $this->mReport->m_remoteLabelInventaris($search);
+      $data = [];
       foreach ($results as $row) {
          $data[] = [
             'id' => $row['id'],
             'text' => '(' . $row['kode_label'] . ') ' . $row['nama_barang']
          ];
-         $this->output->set_content_type('application/json')->set_output(json_encode($data));
       }
+      $this->output->set_content_type('application/json')->set_output(json_encode($data));
    }
 
    // Tahun perolehan
@@ -76,13 +79,14 @@ class Report extends CI_Controller
    {
       $search = $this->input->POST('search');
       $results = $this->mReport->m_remoteThnPerolehan($search);
+      $data = [];
       foreach ($results as $row) {
          $data[] = [
             'id' => $row['id'],
             'text' => $row['thn_perolehan']
          ];
-         $this->output->set_content_type('application/json')->set_output(json_encode($data));
       }
+      $this->output->set_content_type('application/json')->set_output(json_encode($data));
    }
 
    // Sumber dana
@@ -90,13 +94,14 @@ class Report extends CI_Controller
    {
       $search = $this->input->POST('search');
       $results = $this->mReport->m_remoteSumber($search);
+      $data = [];
       foreach ($results as $row) {
          $data[] = [
             'id' => $row['id'],
             'text' => $row['sumber']
          ];
-         $this->output->set_content_type('application/json')->set_output(json_encode($data));
       }
+      $this->output->set_content_type('application/json')->set_output(json_encode($data));
    }
 
    // Add KKP
@@ -473,13 +478,14 @@ class Report extends CI_Controller
    {
       $search = $this->input->POST('search');
       $results = $this->mReport->m_remoteRuangan($search);
+      $data = [];
       foreach ($results as $row) {
          $data[] = [
             'id' => $row['id'],
             'text' => $row['ruangan']
          ];
-         $this->output->set_content_type('application/json')->set_output(json_encode($data));
       }
+      $this->output->set_content_type('application/json')->set_output(json_encode($data));
    }
 
    function getRuanganToUpdate($id)
@@ -503,6 +509,27 @@ class Report extends CI_Controller
          'kondisi' => $this->input->post('kondisi'),
          'last_modify' => time()
       ];
+
+      if (!empty($_FILES['photo']['name'])) {
+         $config['upload_path']   = './src/img/aset/';
+         $config['allowed_types'] = 'gif|jpg|jpeg|png';
+         $config['max_size']      = 10240;
+         $config['encrypt_name']  = true;
+         $this->load->library('upload', $config);
+
+         if ($this->upload->do_upload('photo')) {
+            $fileData = $this->upload->data();
+            $data['photo'] = $fileData['file_name'];
+         } else {
+            $json = [
+               'status' => 'failed',
+               'info' => strip_tags($this->upload->display_errors())
+            ];
+            $this->output->set_content_type('application/json')->set_output(json_encode($json));
+            return;
+         }
+      }
+
       if ($this->mReport->m_editAlokasi($where, $data)) {
          $json = [
             'status' => 'success',

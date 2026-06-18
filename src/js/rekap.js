@@ -24,30 +24,35 @@ var tRekap = $("#tRekap").DataTable({
    buttons:[
       {
          extend:    'excelHtml5',
-         text:      '<i class="fas fa-file-excel fa-lg"></i>',
-         titleAttr: 'Excel',
-         title: 'Data Alokasi Barang',
-         className: "btn-dataTable"
+         text:      '<i class="fas fa-file-excel"></i> Excel',
+         titleAttr: 'Export Excel',
+         title: 'Data Rekap Aset',
+         className: "btn btn-sm btn-outline-success"
       },
       {
-         text: '<i class="fas fa-sync-alt fa-lg"></i>',
+         text: '<i class="fas fa-sync-alt"></i>',
          titleAttr: 'Refresh',
          action: function ( e, dt, node, config ) {
             $('#tRekap').DataTable().ajax.reload()
          },
-         className: "btn-dataTable",
-      },
-      {
-         extend: 'pageLength',
+         className: "btn btn-sm btn-outline-secondary",
       },
       {
          extend: 'colvis',
-         text: 'Visibilitas Kolom'
+         text: '<i class="fas fa-columns"></i> Kolom',
+         postfixButtons: ['colvisRestore'],
+         className: "btn btn-sm btn-outline-info"
+      },
+      {
+         extend: 'pageLength',
+         className: "btn btn-sm btn-outline-secondary"
       },
    ],
-   dom:  "<'row'<'col-md-7'B><'col-md-5'f>>" +
-         "<'row'<'col-md-12'tr>>" +
-         "<'row'<'col-md-6 mt-0'i><'col-md-6'p>>",
+   dom:
+      "<'row'<'col-12 d-flex align-items-center gap-2 py-1'B>>" +
+      "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6 text-right'f>>" +
+      "<'row'<'col-sm-12'tr>>" +
+      "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7 text-right'p>>",
    columnDefs: [
       {
          targets: [0, 1, 2],
@@ -67,6 +72,7 @@ var tRekap = $("#tRekap").DataTable({
          width: '20'
       }
    ],
+   pagingType: 'simple',
 })
 // tRekap.on('draw.dt', function () {
 //     var info = tRekap.page.info();

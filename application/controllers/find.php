@@ -46,9 +46,10 @@ class Find extends CI_Controller
          if ($r->id_ruangan == '1') {
             $row['alokasi'] = ucwords($r->ruangan);
          } else {
-            $row['alokasi'] = ucwords($r->ruangan) . ' (' . ucwords($r->gedung) . ')';
-         }
-         $data[] = $row;
+          $row['alokasi'] = ucwords($r->ruangan) . ' (' . ucwords($r->gedung) . ')';
+          }
+          $row['photo'] = $r->photo;
+          $data[] = $row;
       }
 
       $json = [

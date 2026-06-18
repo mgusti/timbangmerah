@@ -60,7 +60,7 @@
 	else
 	{
 		// Automatically detect environment based on hostname or CLI
-		if (isset($_SERVER['HTTP_HOST']) && ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1' || $_SERVER['HTTP_HOST'] === '[::1]'))
+		if (isset($_SERVER['HTTP_HOST']) && ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1' || $_SERVER['HTTP_HOST'] === '[::1]' || substr($_SERVER['HTTP_HOST'], -5) === '.test'))
 		{
 			define('ENVIRONMENT', 'development');
 		}

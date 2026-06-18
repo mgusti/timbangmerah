@@ -42,35 +42,40 @@ var tPenyusutan = $("#tPenyusutan").DataTable({
          className: 'text-center'
       },
    ],
-   buttons: [
-      {
-         extend:    'excelHtml5',
-         text:      '<i class="fas fa-file-excel fa-lg"></i>',
-         titleAttr: 'Excel',
-         title: 'Data Alokasi Barang',
-         className: "btn-dataTable"
-      },
-      {
-            text: '<i class="fas fa-sync-alt fa-lg"></i>',
-            titleAttr: 'Refresh',
-            action: function ( e, dt, node, config ) {
-               $('#tPenyusutan').DataTable().ajax.reload()
-            },
-            className: "btn-dataTable",
-      },
-      {
-            extend: 'colvis',
-                text: 'Visibilitas Kolom',
-            postfixButtons: ['colvisRestore']
-      },
-      {
-         extend: 'pageLength',
-      }
-   ],
-   dom: "<'row'<'col-md-7'B><'col-md-5'f>>" +
-      "<'row'<'col-md-12'tr>>" +
-      "<'row'<'col-md-6 mt-0'i><'col-md-6'p>>",
-})
+    buttons: [
+       {
+          extend:    'excelHtml5',
+          text:      '<i class="fas fa-file-excel"></i> Excel',
+          titleAttr: 'Export Excel',
+          title: 'Data Penyusutan Aset',
+          className: "btn btn-sm btn-outline-success"
+       },
+       {
+             text: '<i class="fas fa-sync-alt"></i>',
+             titleAttr: 'Refresh',
+             action: function ( e, dt, node, config ) {
+                $('#tPenyusutan').DataTable().ajax.reload()
+             },
+             className: "btn btn-sm btn-outline-secondary",
+       },
+       {
+             extend: 'colvis',
+                 text: '<i class="fas fa-columns"></i> Kolom',
+             postfixButtons: ['colvisRestore'],
+             className: "btn btn-sm btn-outline-info"
+       },
+       {
+          extend: 'pageLength',
+          className: "btn btn-sm btn-outline-secondary"
+       }
+    ],
+    dom:
+       "<'row'<'col-12 d-flex align-items-center gap-2 py-1'B>>" +
+       "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6 text-right'f>>" +
+       "<'row'<'col-sm-12'tr>>" +
+       "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7 text-right'p>>",
+   pagingType: 'simple',
+   })
 tPenyusutan.on('draw.dt', function () {
    var info = tPenyusutan.page.info();
    tPenyusutan.column(0, { search: 'applied', order: 'applied', page: 'applied' }).nodes().each(function (cell, i) {

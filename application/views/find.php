@@ -27,5 +27,12 @@
             </div>
          </div>
       </div>
+   </div>
+</div>
+
+<div id="photoOverlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:9999;text-align:center;cursor:pointer;">
+   <span id="photoOverlayClose" style="position:absolute;top:15px;right:25px;color:#fff;font-size:40px;font-weight:bold;cursor:pointer;z-index:10;">&times;</span>
+   <img id="photoModalImg" src="" style="max-width:90%;max-height:90%;margin-top:2%;border-radius:8px;">
+</div>
       </section>
    </div>

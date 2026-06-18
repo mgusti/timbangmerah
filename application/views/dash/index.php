@@ -542,6 +542,7 @@
             "url": "<?= base_url('dash/getKodeAset') ?>",
             "type": "POST"
          },
+         "pagingType": "simple",
          "columnDefs": [{
             "target": [-1],
             "orderable": false
@@ -580,6 +581,7 @@
          "lengthChange": false,
          "info": false,
          "paging": true,
+         "pagingType": "simple",
          "columnDefs": [{
             searchable: false,
             orderable: false,
@@ -613,6 +615,7 @@
             "url": "<?= base_url('dash/getAllLabelBarang') ?>",
             "type": "POST"
          },
+         "pagingType": "simple",
          "columnDefs": [{
             "targets": [-1],
             "orderable": false

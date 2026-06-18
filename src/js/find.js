@@ -37,7 +37,8 @@ function load_data(thn, keyword, kategori) {
             $.each(response.data, function(key, value) {
                html += '<div class="list-group-item m-1">'
                html += '<div class="media">'
-               html += '<img class="align-self-center mr-3" width="80" src="'+ base_url +'src/img/default.jpg" alt="Photo">'
+               var photoUrl = value.photo ? base_url + 'src/img/aset/' + value.photo : base_url + 'src/img/default.jpg';
+                html += '<img class="align-self-center mr-3 view-photo" width="80" src="' + photoUrl + '" alt="Photo" style="cursor:pointer" data-photo="' + photoUrl + '">'
                html += '<div class="media-body">'
                html += '<p class="blockquote-footer float-right">Ditambahkan tanggal <strong>' + value.date_created + '</strong></p>'
                html += '<h6><strong>' + value.kkp_nama_barang + '</strong></h6>'
@@ -95,5 +96,38 @@ $('#kategori').on('change', function() {
    var kategori = $('#kategori').val()
    load_data(thn, keyword, kategori)
    $('#keyword').focus()
+})
+
+$(document).on('click', '.view-photo', function () {
+   var src = $(this).data('photo');
+   if (!src || src.indexOf('default.jpg') > -1) return;
+   $('#photoModalImg').attr('src', src);
+   $('#photoOverlay').fadeIn(200);
+   $('body').css('overflow', 'hidden');
+})
+
+function hidePhotoOverlay() {
+   $('#photoOverlay').fadeOut(200);
+   $('body').css('overflow', '');
+   $('#photoModalImg').attr('src', '');
+}
+
+$(document).on('click', '#photoModalImg', function (e) {
+   e.stopPropagation();
+})
+
+$(document).on('click', '#photoOverlay', function () {
+   hidePhotoOverlay();
+})
+
+$(document).on('click', '#photoOverlayClose', function (e) {
+   e.stopPropagation();
+   hidePhotoOverlay();
+})
+
+$(document).keydown(function(e) {
+   if (e.key === 'Escape' && $('#photoOverlay').is(':visible')) {
+      hidePhotoOverlay();
+   }
 })
 

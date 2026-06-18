@@ -1,22 +1,20 @@
 $(document).ready(function() {
    $('body').overlayScrollbars({ });
-   $('#optional_form').hide();
+   $('#formKKP').hide();
 })
-
-$('#lebihBanyak').on('click', function (e) {
-   e.preventDefault();
-   $(this).children().text(function(i, v){
-      return v === 'Lebih banyak...' ? 'Lebih sedikit...' : 'Lebih banyak...'
-   })
-   $('#optional_form').toggle(300);
-});
 
 var table = $('#tbKKP').DataTable({
    processing: true,
    serverSide: true,
-   responsive: true,
-   lengthChange: true,
-   order: [],
+    responsive: {
+       details: {
+          type: 'column',
+          target: -1
+       }
+    },
+    lengthChange: true,
+    pagingType: 'simple',
+    order: [],
    language: {
       url: base_url + 'src/json/id.json',
    },
@@ -50,37 +48,39 @@ var table = $('#tbKKP').DataTable({
       {data: 'harga_satuan'},
       {data: 'penyusutan_per_tahun'},
       {data: 'date_created_for_show', visible: false},
-      {data: 'act', orderable:false},
+      {data: 'act', orderable:false, className: 'control'},
    ],
    buttons: [
       {
          text: '<i class="fas fa-sync-alt"></i>',
          titleAttr: 'Refresh',
+         className: "btn btn-sm btn-outline-secondary",
          action: function ( e, dt, node, config ) {
             $('#tbKKP').DataTable().ajax.reload()
          }
       },
       {
-         className: "btnAddKKP",
-         text: '<i class="fas fa-plus"></i>',
+         className: "btnAddKKP btn btn-sm btn-outline-primary",
+         text: '<i class="fas fa-plus"></i> Tambah',
          titleAttr: 'Tambah',
-         action: function ( e, dt, node, config ) {
-            $('#formKKP').show(400)
-            reset()
-         }
+          action: function ( e, dt, node, config ) {
+             $('div.dt-buttons').hide();
+             $('#formKKP').show(400)
+             reset()
+          }
       },
       {
          extend: 'colvis',
-         text: 'Visibilitas Kolom',
-         postfixButtons: ['colvisRestore']
+         text: '<i class="fas fa-columns"></i> Kolom',
+         postfixButtons: ['colvisRestore'],
+         className: "btn btn-sm btn-outline-info"
       }],
-   dom: 
-      "<'row'<'col-md-5'B><'col-md-4 text-right'l><'col-md-3'f>>" +
-      "<'row'<'col-md-12'tr>>" +
-      "<'row'<'col-md-5 mt-0'i><'col-md-7'p>>",
-});
-table.buttons().container().appendTo('#tbKKP_wrapper .col-md-6:eq(0)');
-
+   dom:
+      "<'row'<'col-12 d-flex align-items-center gap-2 py-1'B>>" +
+      "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6 text-right'f>>" +
+      "<'row'<'col-sm-12'tr>>" +
+       "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7 text-right'p>>",
+   });
 
 // focus on search box select2
 $(document).on("select2:open", () => {
@@ -376,19 +376,21 @@ $(function() {
             data: $('#formKKP').serialize(),
             dataType: "json",
             success: function(response) {
-               if (response.status == 'success') {
-                  reset()
-                  $('#formKKP').validate().resetForm();
-                  $('#tbKKP').DataTable().ajax.reload()
-                  toastr.success(response.info)
-               } else {
-                  toastr.warning(response.info)
-               }
-            },
-            error: function() {
-               reset()
-               toastr.error('Terjadi kesalahan sistem!');
-            }
+                if (response.status == 'success') {
+                   $('div.dt-buttons').show();
+                   reset()
+                   $('#formKKP').validate().resetForm();
+                   $('#tbKKP').DataTable().ajax.reload()
+                   toastr.success(response.info)
+                } else {
+                   toastr.warning(response.info)
+                }
+             },
+             error: function() {
+                $('div.dt-buttons').show();
+                reset()
+                toastr.error('Terjadi kesalahan sistem!');
+             }
          });
       }
    });
@@ -487,9 +489,9 @@ $('#btnAddKKP').click(function() {
 })
 
 function btnCancel(){
+   $('div.dt-buttons').show();
    reset()
    $('#formKKP').hide(300)
-   $('#btnAddKKP').show(500)
    $('#formKKP').validate().resetForm();
 }
 

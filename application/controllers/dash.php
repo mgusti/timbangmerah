@@ -240,13 +240,14 @@ class Dash extends CI_Controller
     {
         $search = $this->input->POST('search');
         $results = $this->mDash->m_remoteGedung($search);
+        $data = [];
         foreach ($results as $row) {
             $data[] = [
                 'id' => ucwords($row['id']),
                 'text' => ucwords($row['gedung'])
             ];
-            $this->output->set_content_type('application/json')->set_output(json_encode($data));
         }
+        $this->output->set_content_type('application/json')->set_output(json_encode($data));
     }
 
     public function addRuangan()

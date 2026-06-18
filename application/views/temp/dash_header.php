@@ -9,7 +9,7 @@
 <head>
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <title>AdminLTE 3 | Fixed Sidebar</title>
+   <title>Timbang Merah - SIM Aset</title>
 
    <!-- Google Font: Plus Jakarta Sans -->
    <link rel="preconnect" href="https://fonts.googleapis.com">

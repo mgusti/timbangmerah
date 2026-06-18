@@ -17,7 +17,7 @@
                <div class="modal-dialog modal-dialog-centered">
                   <div class="modal-content">
                      <div class="modal-header border-0 pt-2 pb-0">
-                        <h5 class="modal-title w-100 text-center" id="exampleModalLongTitle">Modal title</h5>
+                        <h5 class="modal-title w-100 text-center" id="exampleModalLongTitle">Alokasi Aset</h5>
                      </div>
                      <div class="modal-body">
                         <form class="text-xs" id="formEditAlokasi">
@@ -34,12 +34,25 @@
                                  <input type="text" class="form-control form-control-sm" name="label_index">
                               </div>
                            </div>
-                           <div class="form-group form-row">
-                              <div class="col-12">
-                                 <div class="font-italic font-weight-bold">Kondisi</div>
-                                 <input type="text" class="form-control form-control-sm" name="kondisi">
-                              </div>
-                           </div>
+                            <div class="form-group form-row">
+                               <div class="col-12">
+                                  <div class="font-italic font-weight-bold">Kondisi</div>
+                                  <input type="text" class="form-control form-control-sm" name="kondisi">
+                               </div>
+                            </div>
+                            <div class="form-group form-row">
+                               <div class="col-12">
+                                  <div class="font-italic font-weight-bold">Foto</div>
+                                  <div class="mb-2">
+                                     <img id="previewPhoto" src="" class="img-fluid border rounded" style="max-height:150px;display:none">
+                                  </div>
+                                  <div class="custom-file">
+                                     <input type="file" class="custom-file-input" name="photo" accept="image/*" capture="environment" id="inputPhoto">
+                                     <label class="custom-file-label" for="inputPhoto">Pilih foto...</label>
+                                  </div>
+                                  <small class="form-text text-muted">Ambil foto atau pilih dari galeri (maks. 2MB)</small>
+                               </div>
+                            </div>
                      </div>
                      <div class="modal-footer pt-1 pb-2">
                         <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Tutup</button>

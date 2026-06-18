@@ -2,10 +2,7 @@
    <div class="float-right d-none d-sm-block">
       <b>Version</b> 1.1.0
    </div>
-   <strong>Copyright &copy; 2014-2021 </strong>SIMRS | <a href="https://rsudkotajambi.id"><strong>rsudkotajambi.id</strong></a>.
-   All
-   rights
-   reserved.
+   <strong>Copyright &copy; 2014-2021 SIMRS</strong> | <a href="https://rsudkotajambi.id">rsudkotajambi.id</a>. All rights reserved.
 </footer>
 
 </div>
@@ -55,13 +52,13 @@
 <!-- AdminLTE App -->
 <script src="<?= base_url('assets/temp/js/adminlte.min.js') ?>"></script>
 
-<script src="<?= base_url('src/js/kkp.js') ?>"></script>
-<script src="<?= base_url('src/js/alokasi.js') ?>"></script>
-<script src="<?= base_url('src/js/find.js') ?>"></script>
-<script src="<?= base_url('src/js/profil.js') ?>"></script>
-<script src="<?= base_url('src/js/rekap.js') ?>"></script>
-<script src="<?= base_url('src/js/myTemp.js') ?>"></script>
-<script src="<?= base_url('src/js/penyusutan.js') ?>"></script>
+<script src="<?= base_url('src/js/kkp.js?v=' . filemtime('src/js/kkp.js')) ?>"></script>
+<script src="<?= base_url('src/js/alokasi.js?v=' . filemtime('src/js/alokasi.js')) ?>"></script>
+<script src="<?= base_url('src/js/find.js?v=' . filemtime('src/js/find.js')) ?>"></script>
+<script src="<?= base_url('src/js/profil.js?v=' . filemtime('src/js/profil.js')) ?>"></script>
+<script src="<?= base_url('src/js/rekap.js?v=' . filemtime('src/js/rekap.js')) ?>"></script>
+<script src="<?= base_url('src/js/myTemp.js?v=' . filemtime('src/js/myTemp.js')) ?>"></script>
+<script src="<?= base_url('src/js/penyusutan.js?v=' . filemtime('src/js/penyusutan.js')) ?>"></script>
 
 </body>
 
