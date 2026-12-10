@@ -6,9 +6,56 @@ class Report extends CI_Controller
    public function __construct()
    {
       parent::__construct();
-      if ($this->session->userdata('email')) {
+      require_login();
+
+      $method = strtolower($this->router->fetch_method());
+      $moduleMap = [
+         // KKP
+         'index' => 'kkp',
+         'addkkp' => 'kkp',
+         'getallkkp' => 'kkp',
+         'getkkpbyid' => 'kkp',
+         'editkkp' => 'kkp',
+         'delkkp' => 'kkp',
+         // Alokasi
+         'alokasi' => 'alokasi',
+         'getallalokasi' => 'alokasi',
+         'getidedit' => 'alokasi',
+         'editalokasi' => 'alokasi',
+         'delkkpalokasi' => 'alokasi',
+         // Rekap
+         'rekap' => 'rekap',
+         'getallrekap' => 'rekap',
+         // Penyusutan
+         'penyusutan' => 'penyusutan',
+         'getallpenyusutanaset' => 'penyusutan',
+         // KIR
+         'kir' => 'kir',
+         'getallkir' => 'kir',
+      ];
+
+      // Module-specific lookups
+      $moduleMap['remoteruangan'] = 'alokasi';
+      $moduleMap['getruangantoupdate'] = 'alokasi';
+      $moduleMap['getruangandetail'] = 'kir';
+
+      // Shared lookup endpoints (used across modules) - login is enough
+      $sharedLookups = [
+         'remotekdper','remotekdpenyusutan','remotelabelinventaris','remotethnperolehan','remotesumber',
+         'getkdpertoupdate','getkdmasamanfaattoupdate','getthnperolehantoupdate','getlabelinventaristoupdate','getsumbertoupdate',
+         'getsumberjson','_sumber','_sumbercount'
+      ];
+
+      if (in_array($method, $sharedLookups, true)) {
+         require_login();
       } else {
-         redirect('auth');
+         $module = isset($moduleMap[$method]) ? $moduleMap[$method] : null;
+         if ($module) {
+            require_permission($module);
+         } else {
+            // unknown method: require login only (safe default)
+            require_login();
+         }
       }
 
       $this->load->library('form_validation');

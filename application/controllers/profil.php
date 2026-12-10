@@ -6,10 +6,7 @@ class Profil extends CI_Controller
     public function __construct()
     {
         parent::__construct();
-        if ($this->session->userdata('email')) {
-        } else {
-            redirect('auth');
-        }
+        require_login();
         $this->load->model('mProfil');
     }
 
@@ -46,134 +43,45 @@ class Profil extends CI_Controller
             'nama_belakang' => $this->input->post('nama_belakang'),
             'jk' => $this->input->post('jk'),
             'tgl_lahir' => $this->input->post('tgl_lahir'),
-            'email' => $this->input->post('email'),
-            'alamat' => $this->input->post('alamat'),
-            // 'image' => $default_img
+            'alamat' => $this->input->post('alamat')
         ];
-        $config['upload_path']   = './src/img/';
-        $config['allowed_types'] = 'gif|jpg|png';
-        $config['max_size']      = 500;
+        $this->mProfil->update_profil($data, $where);
+        redirect('profil');
+    }
+
+    public function update_image()
+    {
+        $where = [
+            'id' => $this->input->post('id_user')
+        ];
+
+        $config['upload_path']          = 'src/img/';
+        $config['allowed_types']        = 'jpg|png';
+        $config['max_size']             = 10000;
+        $config['file_name']             = round(microtime(true) * 1000);
+        $config['overwrite'] = TRUE;
         $this->load->library('upload', $config);
 
-        // if (empty($_FILES['profil_image']['name']) or strlen($_FILES['profil_image']['name']) > 0) {
-        //     $fileUploaded = $this->upload->data();
-        //     $data['image'] = $fileUploaded['file_name'];
-        //     echo 'ok';
-        //     var_dump($data);
-        // }
-
         if (!$this->upload->do_upload('profil_image')) {
-            if (empty($_FILES['profil_image']['name'])) {
-                // $data['image'] = 'default.png';
-                $this->mProfil->update_profil($data, $where);
-                $json = [
-                    'status' => 'success',
-                    'img_status' => 'unchange'
-                ];
-                $this->output->set_content_type('application/json')->set_output(json_encode($json));
-            } else {
-                // echo $this->upload->display_errors();
-                $json = [
-                    'status' => 'failed',
-                    'msg' => strip_tags($this->upload->display_errors())
-                ];
-                $this->output->set_content_type('application/json')->set_output(json_encode($json));
+            $pesan = [
+                'status' => 'error',
+                'pesan' => $this->upload->display_errors(' ', ' ')
+            ];
+            $this->output->set_content_type('application/json')->set_output(json_encode($pesan));
+        } else {
+            $curent_img = $this->input->post('current_image');
+            $data = array('upload_data' => $this->upload->data());
+            $data = [
+                'image' => $data['upload_data']['file_name']
+            ];
+            if ($curent_img !== 'user_default_img.png') {
+                unlink(FCPATH . 'src/img/' . $curent_img);
             }
-        } else {
-            $fileUploaded = $this->upload->data();
-            $data['image'] = $fileUploaded['file_name'];
             $this->mProfil->update_profil($data, $where);
-            $json = [
-                'status' => 'success',
-                'img_status' => 'changed'
+            $pesan = [
+                'status' => 'sukses'
             ];
-            $this->output->set_content_type('application/json')->set_output(json_encode($json));
+            $this->output->set_content_type('application/json')->set_output(json_encode($pesan));
         }
-
-        // else {
-        //     $data = $this->upload->data();
-        //     $json = [
-        //         'status' => 'success',
-        //         'file' => $data['file_name'],
-        //     ];
-        //     echo json_encode($json);
-        // }
-
-        // $data['image'] = $_FILES['profil_image']['name'];
-        // var_dump($data);die;
-    }
-
-    public function switch_mode()
-    {
-        if ($this->input->post('mode') == 'on') {
-            $data = [
-                'mode' => 'dark'
-            ];
-        } else {
-            $data = [
-                'mode' => 'light'
-            ];
-        }
-
-        $where = [
-            'email' => $this->session->userdata('email')
-        ];
-
-        $query = $this->db->update('user', $data, $where);
-        if ($query) {
-            $data['status'] = 'success';
-            $this->output->set_content_type('application/json')->set_output(json_encode($data));
-        } else {
-            echo 'error database';
-        }
-        // var_dump($where, $mode);die;
-        // $this->output->set_content_type('application/json')->set_output(json_encode($json));
-    }
-
-    public function confirm_password()
-    {
-        $where = $this->session->userdata('email');
-        $this->db->select('password');
-        $row =  $this->db->get_where('user', ['email' => $where])->row_array();
-
-        if (password_verify($this->input->post('pw'), $row['password'])) {
-            $json = [
-                'status' => 'success',
-            ];
-            $this->output->set_content_type('application/json')->set_output(json_encode($json));
-        } else {
-            $json = [
-                'status' => 'failed',
-                'error_msg' => 'Password salah!'
-            ];
-            $this->output->set_content_type('application/json')->set_output(json_encode($json));
-        }
-    }
-
-    public function change_password()
-    {
-        $new_password = $this->input->post('newPw');
-        $where = [
-            'email' => $this->session->userdata('email')
-        ];
-        $data = [
-            'password' => password_hash($new_password, PASSWORD_DEFAULT)
-        ];
-
-        $query = $this->db->update('user', $data, $where);
-
-        if ($query) {
-            $this->session->unset_userdata('email');
-            $json = [
-                'status' => 'success',
-                'success_msg' => 'Password diperbarui'
-            ];
-        } else {
-            $json = [
-                'status' => 'failed',
-                'error_msg' => 'error database'
-            ];
-        }
-        $this->output->set_content_type('application/json')->set_output(json_encode($json));
     }
 }

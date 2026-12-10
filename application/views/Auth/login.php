@@ -58,9 +58,6 @@
                 </form>
 
                 <!-- /.social-auth-links -->
-                <p class="mb-0">
-                    <a href=<?= base_url('auth/daftar') ?> class="text-center">Daftar akun baru</a>
-                </p>
             </div>
             <!-- /.card-body -->
         </div>

@@ -135,74 +135,70 @@
             </div>
 
             <!-- Sidebar Menu -->
-            <nav class="mt-2">
+                  <nav class="mt-2" style="font-size: 13px !important;">
                <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
-                  <!-- Add icons to the links using the .nav-icon class
-               with font-awesome or any other icon font library -->
+                  <li class="nav-header"><small>GENERAL</small></li>
+                  <?php if (can_access('find')) : ?>
                   <li class="nav-item">
-                     <?php if ($this->uri->segment(1) == 'find') {
-                        $find = 'active';
-                     } else {
-                        $find = '';
-                     } ?>
-                     <a href="<?= base_url('find') ?>" class="nav-link <?= $find ?>">
-                        <i class="nav-icon fas fa-search-location"></i>
+                     <a href="<?= base_url('find') ?>" class="nav-link <?php
+                                                                           if ($this->uri->segment(1) == 'find') {
+                                                                              echo 'active';
+                                                                           }
+                                                                           ?>">
+                        <i class="nav-icon fas fa-search"></i>
                         <p>
-                           Temukan
+                           Temukan Aset
                         </p>
                      </a>
                   </li>
+                  <?php endif; ?>
+                  <?php if (can_access('master')) : ?>
                   <li class="nav-item">
-                     <?php if ($this->uri->segment(1) == 'dash') {
-                        $dash = 'active';
-                     } else {
-                        $dash = '';
-                     } ?>
-                     <a href="<?= base_url('dash') ?>" class="nav-link <?= $dash ?>">
-                        <i class="nav-icon fas fa-database"></i>
+                     <a href="<?= base_url('dash') ?>" class="nav-link <?php
+                                                                           if ($this->uri->segment(1) == 'dash') {
+                                                                              echo 'active';
+                                                                           }
+                                                                           ?>">
+                        <i class="nav-icon fas fa-folder-plus"></i>
                         <p>
                            Master
                         </p>
                      </a>
                   </li>
-                  <li class="nav-item">
-                     <?php if ($this->uri->segment(1) == 'report' and $this->uri->segment(2) == '' or $this->uri->segment(2) == 'index') {
-                        $report = 'active';
-                     } else {
-                        $report = '';
-                     } ?>
-                     <a href="<?= base_url('report') ?>" class="nav-link <?= $report ?>">
-                        <i class="nav-icon fas fa-server"></i>
-                        <p>
-                           KKP
-                        </p>
-                     </a>
-                  </li>
-                  <li class="nav-header"><small>PELAPORAN</small></li>
+                  <?php endif; ?>
                   <?php
-                  if ($this->uri->segment(1) == 'report' and ($this->uri->segment(2) == 'alokasi' or $this->uri->segment(2) == 'rekap' or $this->uri->segment(2) == 'penyusutan' or $this->uri->segment(2) == 'kir')) {
-                     $menuClass = 'menu-open';
-                     $classActiveReport = 'active';
-                  } else {
-                     $menuClass = '';
-                     $classActiveReport = '';
-                  }
+                  $showLaporan = can_access('kkp') || can_access('alokasi') || can_access('rekap') || can_access('penyusutan') || can_access('kir');
+                  $laporanActive = in_array($this->uri->segment(1), ['report']) ? 'menu-is-opening menu-open' : '';
                   ?>
-                  <li class="nav-item <?= $menuClass ?>">
-                     <a href="" class="nav-link <?= $classActiveReport ?>">
-                        <i class="nav-icon far fa-calendar"></i>
+                  <?php if ($showLaporan) : ?>
+                  <li class="nav-item <?= $laporanActive ?>">
+                     <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-database"></i>
                         <p>
                            Laporan
-                           <i class="fas fa-angle-left right"></i>
-                           <!-- <span class="badge badge-light right">4</span> -->
+                           <i class="right fas fa-angle-left"></i>
                         </p>
                      </a>
                      <ul class="nav nav-treeview">
+                        <?php if (can_access('kkp')) : ?>
                         <li class="nav-item">
                            <?php
-                           if (
-                              $this->uri->segment(2) == 'alokasi'
-                           ) {
+                           if ($this->uri->segment(1) == 'report' && $this->uri->segment(2) == '') {
+                              $classActiveLaporan = 'active';
+                           } else {
+                              $classActiveLaporan = '';
+                           }
+                           ?>
+                           <a href="<?= base_url('report') ?>" class="nav-link <?= $classActiveLaporan ?>">
+                              <i class="far fa-circle nav-icon"></i>
+                              <p class="font-italic">KKP</p>
+                           </a>
+                        </li>
+                        <?php endif; ?>
+                        <?php if (can_access('alokasi')) : ?>
+                        <li class="nav-item">
+                           <?php
+                           if ($this->uri->segment(2) == 'alokasi') {
                               $classActiveAlokasi = 'active';
                            } else {
                               $classActiveAlokasi = '';
@@ -210,14 +206,14 @@
                            ?>
                            <a href="<?= base_url('report/alokasi') ?>" class="nav-link <?= $classActiveAlokasi ?>">
                               <i class="far fa-circle nav-icon"></i>
-                              <p class="font-italic">Alokasi aset</p>
+                              <p class="font-italic">Alokasi Aset</p>
                            </a>
                         </li>
+                        <?php endif; ?>
+                        <?php if (can_access('rekap')) : ?>
                         <li class="nav-item">
                            <?php
-                           if (
-                              $this->uri->segment(2) == 'rekap'
-                           ) {
+                           if ($this->uri->segment(2) == 'rekap') {
                               $classActiveRekap = 'active';
                            } else {
                               $classActiveRekap = '';
@@ -225,14 +221,14 @@
                            ?>
                            <a href="<?= base_url('report/rekap') ?>" class="nav-link <?= $classActiveRekap ?>">
                               <i class="far fa-circle nav-icon"></i>
-                              <p class="font-italic">Rekap tahunan</p>
+                              <p class="font-italic">Rekap Tahunan</p>
                            </a>
                         </li>
+                        <?php endif; ?>
+                        <?php if (can_access('penyusutan')) : ?>
                         <li class="nav-item">
                            <?php
-                           if (
-                              $this->uri->segment(2) == 'penyusutan'
-                           ) {
+                           if ($this->uri->segment(2) == 'penyusutan') {
                               $classActivePenyusutan = 'active';
                            } else {
                               $classActivePenyusutan = '';
@@ -243,6 +239,8 @@
                               <p class="font-italic">Rekap Penyusutan</p>
                            </a>
                         </li>
+                        <?php endif; ?>
+                        <?php if (can_access('kir')) : ?>
                         <li class="nav-item">
                            <?php
                            if ($this->uri->segment(2) == 'kir') {
@@ -256,10 +254,23 @@
                               <p class="font-italic">KIR</p>
                            </a>
                         </li>
+                        <?php endif; ?>
                      </ul>
                   </li>
+                  <?php endif; ?>
+                  <?php if (can_access('user_management')) : ?>
+                  <li class="nav-header"><small>ADMINISTRASI</small></li>
+                  <li class="nav-item">
+                     <?php $userActive = ($this->uri->segment(1) == 'user') ? 'active' : ''; ?>
+                     <a href="<?= base_url('user') ?>" class="nav-link <?= $userActive ?>">
+                        <i class="nav-icon fas fa-users-cog"></i>
+                        <p>User Management</p>
+                     </a>
+                  </li>
+                  <?php endif; ?>
                </ul>
             </nav>
+
             <!-- /.sidebar-menu -->
          </div>
          <!-- /.sidebar -->

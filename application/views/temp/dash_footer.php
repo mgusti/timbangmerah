@@ -61,6 +61,7 @@
 <script src="<?= base_url('src/js/penyusutan.js?v=' . filemtime('src/js/penyusutan.js')) ?>"></script>
 <script src="<?= base_url('assets/plugins/qrcode/qrcode.min.js') ?>"></script>
 <script src="<?= base_url('src/js/kir.js?v=' . filemtime('src/js/kir.js')) ?>"></script>
+<script src="<?= base_url('src/js/user.js?v=' . filemtime('src/js/user.js')) ?>"></script>
 
 </body>
 

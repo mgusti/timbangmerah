@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
    <meta charset="utf-8">
@@ -25,6 +25,13 @@
       .empty-state { padding: 40px 20px; text-align:center; color:#6b7280; }
       .empty-state i { font-size: 38px; color:#cbd5e1; margin-bottom:10px; display:block; }
       .kir-footer { text-align:center; color:#6b7280; font-size:12px; margin-top:16px; }
+      .photo-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:9999; padding:24px; box-sizing:border-box; }
+      .photo-overlay.is-open { display:flex; align-items:center; justify-content:center; flex-direction:column; }
+      .photo-overlay img { max-width:100%; max-height:80vh; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,.35); background:#fff; }
+      .photo-overlay .photo-caption { color:#f3f4f6; margin-top:12px; font-size:14px; text-align:center; }
+      .photo-overlay .photo-close { position:absolute; top:12px; right:16px; color:#fff; font-size:34px; line-height:1; cursor:pointer; border:none; background:transparent; padding:6px 10px; }
+      .photo-overlay .photo-close:hover { color:#d1d5db; }
+      .btn-view-photo { padding: .2rem .5rem; }
       @media (max-width: 576px) {
          .kir-hero h1 { font-size: 22px; }
          .kir-wrap { padding-top: 12px; }
@@ -69,12 +76,13 @@
                      <th class="text-center">Tahun</th>
                      <th>Merk / Tipe</th>
                      <th>Kondisi</th>
+                     <th class="text-center no-print" style="width:80px;">Foto</th>
                   </tr>
                </thead>
                <tbody>
                   <?php if (empty($items)) : ?>
                      <tr>
-                        <td colspan="6">
+                        <td colspan="7">
                            <div class="empty-state">
                               <i class="fas fa-box-open"></i>
                               <div>Belum ada barang yang dialokasikan ke ruangan ini.</div>
@@ -96,6 +104,15 @@
                               <?php if (!empty($it->tipe)) : ?><div class="text-muted small"><?= htmlspecialchars($it->tipe) ?></div><?php endif; ?>
                            </td>
                            <td><?= htmlspecialchars($it->kondisi) ?></td>
+                           <td class="text-center no-print">
+                              <?php if (!empty($it->photo)) : ?>
+                                 <button type="button" class="btn btn-sm btn-outline-primary btn-view-photo" data-photo="<?= htmlspecialchars(base_url('src/img/aset/' . $it->photo)) ?>" data-name="<?= htmlspecialchars(ucwords($it->kkp_nama_barang), ENT_QUOTES, 'UTF-8') ?>" title="Lihat foto">
+                                    <i class="fas fa-eye"></i>
+                                 </button>
+                              <?php else : ?>
+                                 <span class="text-muted">-</span>
+                              <?php endif; ?>
+                           </td>
                         </tr>
                      <?php endforeach; ?>
                   <?php endif; ?>
@@ -108,5 +125,60 @@
          SIM Aset &middot; Data inventaris ruangan ditampilkan secara read-only.
       </div>
    </div>
+
+   <div class="photo-overlay" id="photoOverlay" aria-hidden="true">
+      <button type="button" class="photo-close" id="photoClose" aria-label="Tutup">&times;</button>
+      <img id="photoOverlayImg" src="" alt="Foto barang">
+      <div class="photo-caption" id="photoCaption"></div>
+   </div>
+
+   <script>
+      (function () {
+         var overlay = document.getElementById('photoOverlay');
+         var overlayImg = document.getElementById('photoOverlayImg');
+         var caption = document.getElementById('photoCaption');
+         var closeBtn = document.getElementById('photoClose');
+
+         function openPhoto(src, name) {
+            overlayImg.src = src;
+            overlayImg.alt = name || 'Foto barang';
+            caption.textContent = name || '';
+            overlay.classList.add('is-open');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+         }
+
+         function closePhoto() {
+            overlay.classList.remove('is-open');
+            overlay.setAttribute('aria-hidden', 'true');
+            overlayImg.src = '';
+            caption.textContent = '';
+            document.body.style.overflow = '';
+         }
+
+         document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.btn-view-photo');
+            if (btn) {
+               e.preventDefault();
+               openPhoto(btn.getAttribute('data-photo'), btn.getAttribute('data-name'));
+               return;
+            }
+            if (e.target === overlay) {
+               closePhoto();
+            }
+         });
+
+         closeBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            closePhoto();
+         });
+
+         document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+               closePhoto();
+            }
+         });
+      })();
+   </script>
 </body>
 </html>

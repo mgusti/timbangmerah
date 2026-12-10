@@ -14,7 +14,7 @@ class mProfil extends CI_Model
     public function get_user_login($email_login)
     {
         $this->db->select('usr.id, usr.nama_depan, usr.nama_belakang, usr.jk, usr.tgl_lahir, usr.email, usr.alamat, usr.image, usr.date_created,
-        url.role, usr.mode');
+        usr.role_id, url.role, usr.mode');
         $this->db->from('user as usr');
         $this->db->join('user_role url ', 'url.id = usr.role_id');
         $this->db->where('usr.email', $email_login);
@@ -30,6 +30,7 @@ class mProfil extends CI_Model
             'alamat' => $row->alamat,
             'date_created' => date('d-M-Y', $row->date_created),
             'role' => ucwords($row->role),
+            'role_id' => (int) $row->role_id,
             'mode' => $row->mode
         ];
         return $data;

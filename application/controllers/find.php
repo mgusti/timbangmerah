@@ -6,10 +6,7 @@ class Find extends CI_Controller
    public function __construct()
    {
       parent::__construct();
-      if ($this->session->userdata('email')) {
-      } else {
-         redirect('auth');
-      }
+      require_permission('find');
 
       $this->load->model('mFind');
       // $this->load->library('form_validation');

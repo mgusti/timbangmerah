@@ -19,7 +19,8 @@ class Auth extends CI_Controller
 
 		if (!$user) {
 			$this->db->insert('user', [
-				'nama' => 'Super Admin',
+				'nama_depan' => 'Super',
+				'nama_belakang' => 'Admin',
 				'email' => $default_email,
 				'image' => 'user_default_img.png',
 				'password' => password_hash('123456', PASSWORD_DEFAULT),
@@ -32,6 +33,9 @@ class Auth extends CI_Controller
 
 	public function index()
 	{
+		if ($this->session->userdata('email')) {
+			redirect(first_allowed_url());
+		}
 		$this->form_validation->set_rules('email', 'Email', 'required|trim|valid_email');
 		$this->form_validation->set_rules('password', 'Password', 'required|trim');
 		if ($this->form_validation->run() == false) {
@@ -57,7 +61,8 @@ class Auth extends CI_Controller
 						'role_id' => $user['role_id'],
 					];
 					$this->session->set_userdata($data);
-					redirect('find');
+					$this->session->unset_userdata('role_permissions');
+					redirect(first_allowed_url());
 				} else {
 					$this->session->set_flashdata('pesan', '<div class="alert alert-danger" role="alert">Password salah! </div>');
 					redirect('auth');
@@ -74,41 +79,15 @@ class Auth extends CI_Controller
 
 	public function daftar()
 	{
-		$this->form_validation->set_rules('name', 'Nama', 'required|trim');
-		$this->form_validation->set_rules('email', 'Email', 'required|trim|valid_email|is_unique[user.email]');
-		$this->form_validation->set_rules('password1', 'Password', 'required|trim|min_length[6]|matches[password2]', [
-			'matches' => 'Password tidak sesuai!',
-			'min_length' => 'Password terlalu pendek!'
-		]);
-		$this->form_validation->set_rules('password2', 'Password', 'required|trim|matches[password1]');
-
-		if ($this->form_validation->run() == false) {
-			$data['tittle'] = 'Daftar';
-			$this->load->view('Temp/Auth_header', $data);
-			$this->load->view('Auth/daftar');
-		} else {
-			$data = [
-				'nama' => htmlspecialchars($this->input->post('name', true)),
-				'email' => htmlspecialchars($this->input->post('email', true)),
-				'image' => 'user_default_img.png',
-				'password'	=>	password_hash($this->input->post('password1'), PASSWORD_DEFAULT),
-				'role_id' => 2,
-				'is_active' => 1,
-				'date_created' => time()
-			];
-
-			$this->db->insert('user', $data);
-			$this->session->set_flashdata('pesan', '<div class="alert alert-success" role="alert">
-			Anda berhasil mendaftar, silahkan login!
-		  </div>');
-			redirect('auth');
-		}
+		$this->session->set_flashdata('pesan', '<div class="alert alert-info" role="alert">Pendaftaran akun baru dilakukan oleh admin melalui menu User Management.</div>');
+		redirect('auth');
 	}
 
 	public function logout()
 	{
 		$this->session->unset_userdata('email');
 		$this->session->unset_userdata('role_id');
+		$this->session->unset_userdata('role_permissions');
 		redirect('auth');
 	}
 }
