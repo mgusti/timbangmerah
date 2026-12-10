@@ -505,4 +505,91 @@ class mReport extends CI_Model
       }
       return $this->db->count_all_results();
    }
+
+   // KIR - Kartu Inventaris Ruangan
+   private function _getKir($id_ruangan)
+   {
+      $this->db->select('
+         kkp.id, kkp.kkp_nama_barang, kkp.index_label, kkp.merk, kkp.tipe, kkp.ukuran_cc, kkp.bahan, kkp.kondisi, kkp.photo,
+         thp.thn_perolehan, thp.no_inventaris,
+         liv.kode_label,
+         rgn.ruangan, rgn.karu');
+      $this->db->from('kkp as kkp');
+      $this->db->join('thn_perolehan as thp', 'thp.id = kkp.id_thn_perolehan');
+      $this->db->join('label_barang as liv', 'liv.id = kkp.id_label_inventaris');
+      $this->db->join('ruangan as rgn', 'rgn.id = kkp.id_ruangan');
+      if (!empty($id_ruangan)) {
+         $this->db->where('kkp.id_ruangan', $id_ruangan);
+      } else {
+         $this->db->where('1=0', null, false);
+      }
+      if (isset($_POST['search']['value']) && $_POST['search']['value'] !== '') {
+         $this->db->group_start();
+         $this->db->like('kkp.kkp_nama_barang', $_POST['search']['value']);
+         $this->db->or_like('thp.thn_perolehan', $_POST['search']['value']);
+         $this->db->or_like('liv.kode_label', $_POST['search']['value']);
+         $this->db->or_like('kkp.index_label', $_POST['search']['value']);
+         $this->db->or_like('kkp.merk', $_POST['search']['value']);
+         $this->db->or_like('kkp.tipe', $_POST['search']['value']);
+         $this->db->or_like('kkp.kondisi', $_POST['search']['value']);
+         $this->db->group_end();
+      }
+      $order_kir = array('kkp.id', 'kkp.kkp_nama_barang', 'kkp.index_label', 'thp.thn_perolehan', 'kkp.merk', 'kkp.tipe', 'kkp.ukuran_cc', 'kkp.bahan', 'kkp.kondisi');
+      if (isset($_POST['order'])) {
+         $this->db->order_by($order_kir[$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
+      } else {
+         $this->db->order_by('kkp.kkp_nama_barang', 'ASC');
+      }
+   }
+
+   public function m_getAllKir($id_ruangan)
+   {
+      $this->_getKir($id_ruangan);
+      if ($_POST['length'] != 1) {
+         $this->db->limit($_POST['length'], $_POST['start']);
+      }
+      $query = $this->db->get();
+      return $query->result();
+   }
+
+   public function count_filtered_data_kir($id_ruangan)
+   {
+      $this->_getKir($id_ruangan);
+      $query = $this->db->get();
+      return $query->num_rows();
+   }
+
+   public function count_all_data_kir($id_ruangan)
+   {
+      $this->db->from('kkp');
+      if (!empty($id_ruangan)) {
+         $this->db->where('id_ruangan', $id_ruangan);
+      } else {
+         $this->db->where('1=0', null, false);
+      }
+      return $this->db->count_all_results();
+   }
+
+   public function m_getRuanganDetail($id)
+   {
+      $this->db->select('rgn.id, rgn.ruangan, rgn.karu, grs.gedung');
+      $this->db->from('ruangan as rgn');
+      $this->db->join('gedung_rs as grs', 'grs.id = rgn.id_gedung', 'left');
+      $this->db->where('rgn.id', $id);
+      return $this->db->get()->row();
+   }
+
+   public function m_getAsetByRuangan($id_ruangan)
+   {
+      $this->db->select('
+         kkp.id, kkp.kkp_nama_barang, kkp.index_label, kkp.merk, kkp.tipe, kkp.ukuran_cc, kkp.bahan, kkp.kondisi, kkp.photo,
+         thp.thn_perolehan, thp.no_inventaris,
+         liv.kode_label');
+      $this->db->from('kkp as kkp');
+      $this->db->join('thn_perolehan as thp', 'thp.id = kkp.id_thn_perolehan');
+      $this->db->join('label_barang as liv', 'liv.id = kkp.id_label_inventaris');
+      $this->db->where('kkp.id_ruangan', $id_ruangan);
+      $this->db->order_by('kkp.kkp_nama_barang', 'ASC');
+      return $this->db->get()->result();
+   }
 }

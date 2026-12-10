@@ -713,4 +713,54 @@ class Report extends CI_Controller
       ];
       $this->output->set_content_type('application/json')->set_output(json_encode($output));
    }
+
+   // KIR - Kartu Inventaris Ruangan
+   public function kir()
+   {
+      $this->load->model('mProfil');
+      $email_login =  $this->session->userdata('email');
+      $data = $this->mProfil->get_user_login($email_login);
+      $data['tittle'] = 'KIR (Kartu Inventaris Ruangan)';
+      $this->load->view('temp/dash_header', $data);
+      $this->load->view('report/kir');
+      $this->load->view('temp/dash_footer');
+   }
+
+   public function getAllKir()
+   {
+      $id_ruangan = $this->input->post('id_ruangan');
+      $results = $this->mReport->m_getAllKir($id_ruangan);
+      $data = [];
+      foreach ($results as $r) {
+         $row = array();
+         $row['kkp_nama_barang'] = ucwords($r->kkp_nama_barang);
+         $row['no_inventaris'] = [
+            'inv' => $r->no_inventaris,
+            'lbl' => $r->kode_label,
+            'idx' => sprintf("%'.04d", $r->index_label),
+         ];
+         $row['thn_perolehan'] = $r->thn_perolehan;
+         $row['merk'] = $r->merk;
+         $row['tipe'] = $r->tipe;
+         $row['ukuran_cc'] = $r->ukuran_cc;
+         $row['bahan'] = $r->bahan;
+         $row['kondisi'] = $r->kondisi;
+         $row['photo'] = $r->photo;
+         $data[] = $row;
+      }
+      $output = array(
+         "draw" => $_POST['draw'],
+         "recordsTotal" => $this->mReport->count_all_data_kir($id_ruangan),
+         "recordsFiltered" => $this->mReport->count_filtered_data_kir($id_ruangan),
+         "data" => $data,
+      );
+
+      $this->output->set_content_type('application/json')->set_output(json_encode($output));
+   }
+
+   public function getRuanganDetail($id)
+   {
+      $data = $this->mReport->m_getRuanganDetail($id);
+      $this->output->set_content_type('application/json')->set_output(json_encode($data));
+   }
 }

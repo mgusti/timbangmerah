@@ -180,7 +180,7 @@
                   </li>
                   <li class="nav-header"><small>PELAPORAN</small></li>
                   <?php
-                  if ($this->uri->segment(1) == 'report' and $this->uri->segment(2) == 'alokasi' or $this->uri->segment(2) == 'rekap' or $this->uri->segment(2) == 'penyusutan') {
+                  if ($this->uri->segment(1) == 'report' and ($this->uri->segment(2) == 'alokasi' or $this->uri->segment(2) == 'rekap' or $this->uri->segment(2) == 'penyusutan' or $this->uri->segment(2) == 'kir')) {
                      $menuClass = 'menu-open';
                      $classActiveReport = 'active';
                   } else {
@@ -241,6 +241,19 @@
                            <a href="<?= base_url('report/penyusutan') ?>" class="nav-link <?= $classActivePenyusutan ?>">
                               <i class="far fa-circle nav-icon"></i>
                               <p class="font-italic">Rekap Penyusutan</p>
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <?php
+                           if ($this->uri->segment(2) == 'kir') {
+                              $classActiveKir = 'active';
+                           } else {
+                              $classActiveKir = '';
+                           }
+                           ?>
+                           <a href="<?= base_url('report/kir') ?>" class="nav-link <?= $classActiveKir ?>">
+                              <i class="far fa-circle nav-icon"></i>
+                              <p class="font-italic">KIR</p>
                            </a>
                         </li>
                      </ul>

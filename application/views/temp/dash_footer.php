@@ -59,6 +59,8 @@
 <script src="<?= base_url('src/js/rekap.js?v=' . filemtime('src/js/rekap.js')) ?>"></script>
 <script src="<?= base_url('src/js/myTemp.js?v=' . filemtime('src/js/myTemp.js')) ?>"></script>
 <script src="<?= base_url('src/js/penyusutan.js?v=' . filemtime('src/js/penyusutan.js')) ?>"></script>
+<script src="<?= base_url('assets/plugins/qrcode/qrcode.min.js') ?>"></script>
+<script src="<?= base_url('src/js/kir.js?v=' . filemtime('src/js/kir.js')) ?>"></script>
 
 </body>
 
